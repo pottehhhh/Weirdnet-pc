@@ -63,6 +63,10 @@ jobs:
           if [ ! -f tools/get-cores.sh ]; then
             ls *.zip 2>/dev/null | sort -V | while IFS= read -r z; do echo "unpacking $z"; 7z x -y "$z" -o. > /dev/null; done
           fi
+          if [ ! -f tools/get-cores.sh ]; then
+            d=$(ls -d */tools/get-cores.sh 2>/dev/null | head -n1 | cut -d/ -f1)
+            if [ -n "$d" ]; then echo "project was inside a $d/ folder: moving it up"; cp -a "$d"/. . && rm -rf "$d"; fi
+          fi
           echo "--- after unpack:"; ls
           test -f tools/get-cores.sh || { echo "::error::tools/get-cores.sh is missing: upload the project zip to the repo root"; exit 1; }
       - uses: actions/setup-java@v4
